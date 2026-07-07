@@ -99,8 +99,8 @@
 <body>
 <div class="wrap">
 
-  <!-- 口令门 -->
-  <section id="gate" class="gate">
+  <!-- 口令门（已内置口令，默认隐藏，打开即进） -->
+  <section id="gate" class="gate hidden">
     <div class="em"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="46" width="44" height="32" rx="4"/><path d="M38 46v-8a12 12 0 0124 0v8"/><circle cx="50" cy="60" r="3.2" fill="currentColor" stroke="none"/><path d="M50 63v6"/></svg></div>
     <h2>现场统计看板</h2>
     <p>仅供讲师查看。请输入看板口令。</p>
@@ -110,7 +110,7 @@
   </section>
 
   <!-- 看板主体 -->
-  <section id="board" class="hidden">
+  <section id="board">
     <div class="top">
       <div>
         <div class="tag">Fieldwork Persona · Live</div>
@@ -203,35 +203,19 @@
   ];
 
   var el = function(id){return document.getElementById(id);};
-  var PASS = "";
+  var PASS = "tianye2026"; // 口令内置，看板打开即进、无需输入
   var timer = null, paused = false;
 
   function emblemSvg(key){
     return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+(ICON[key]||'')+'</svg>';
   }
 
-  el("enterBtn").addEventListener("click", tryEnter);
-  el("pass").addEventListener("keydown", function(e){ if(e.key==="Enter") tryEnter(); });
-
   function apiGet(action){
     return callApi({ action:action, pass:PASS });
   }
 
-  function tryEnter(){
-    PASS = el("pass").value.trim();
-    if(!PASS){ el("gateErr").textContent = "请输入口令"; return; }
-    el("gateErr").textContent = "正在验证…";
-    apiGet("summary").then(function(d){
-      if(d && d.ok){
-        el("gate").classList.add("hidden");
-        el("board").classList.remove("hidden");
-        render(d);
-        startAuto();
-      } else {
-        el("gateErr").textContent = "口令不对，再试一次。";
-      }
-    }).catch(function(){ el("gateErr").textContent = "连接失败，检查网络后重试。"; });
-  }
+  // 打开即进（口令已内置，自动带上）
+  function start(){ refresh(); startAuto(); }
 
   function startAuto(){
     if(timer) clearInterval(timer);
@@ -307,6 +291,8 @@
   }
 
   function pct(n, total){ return total? Math.round(n/total*100)+"%" : "0%"; }
+
+  start(); // 打开看板即自动加载并开始刷新
 })();
 </script>
 </body>
