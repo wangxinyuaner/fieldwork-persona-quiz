@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#256b62">
+<title>田野人格 · 现场统计看板</title>
+<style>
+  :root{
+    --paper:#f5f4ef; --paper-2:#efeee7; --ink:#22272c; --ink-soft:#4b5158;
+    --muted:#6c7178; --line:#d9d5c9; --line-soft:#e5e2d8;
+    --accent:#256b62; --accent-2:#3f8a80; --accent-soft:#e0ebe7; --accent-ink:#1b504a; --stamp:#b0563f;
+    --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC",Georgia,serif;
+    --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#14171a; --paper-2:#1c2025; --ink:#e8e6df; --ink-soft:#c3c1b8;
+      --muted:#8c9198; --line:#31363c; --line-soft:#22262b;
+      --accent:#5fb3a6; --accent-2:#4a9488; --accent-soft:#1e2c2a; --accent-ink:#8fd0c4; --stamp:#d1745c;
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:var(--sans); -webkit-font-smoothing:antialiased; line-height:1.55;}
+  .wrap{max-width:960px; margin:0 auto; padding:26px 22px 60px;}
+
+  .top{display:flex; align-items:baseline; justify-content:space-between; gap:12px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:22px; flex-wrap:wrap;}
+  .top h1{font-family:var(--serif); font-size:clamp(20px,3.4vw,28px); font-weight:600; margin:0;}
+  .top .tag{font-family:var(--mono); font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--accent);}
+  .top .live{font-family:var(--mono); font-size:12px; color:var(--muted); display:flex; align-items:center; gap:7px;}
+  .dotlive{width:8px;height:8px;border-radius:50%;background:var(--accent);animation:pulse 1.8s infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+  @media (prefers-reduced-motion:reduce){.dotlive{animation:none}}
+
+  /* gate */
+  .gate{max-width:360px; margin:12vh auto 0; text-align:center;}
+  .gate .em{width:72px;height:72px;margin:0 auto 18px;color:var(--accent);}
+  .gate h2{font-family:var(--serif); font-size:24px; margin:0 0 6px;}
+  .gate p{color:var(--muted); font-size:14px; margin:0 0 22px;}
+  .gate input{width:100%; font-family:var(--mono); font-size:16px; letter-spacing:.15em; text-align:center; padding:13px; border:1px solid var(--line); border-radius:4px; background:var(--paper-2); color:var(--ink); margin-bottom:12px;}
+  .gate input:focus{outline:none;border-color:var(--accent);}
+  .gate .err{color:var(--stamp); font-size:13px; min-height:18px; margin-bottom:8px;}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; cursor:pointer; background:var(--accent); color:#fff; border:none; font-family:var(--sans); font-size:15px; font-weight:500; padding:12px 22px; border-radius:4px; letter-spacing:.02em;}
+  .btn:hover{background:var(--accent-ink);}
+  .btn.ghost{background:none;color:var(--accent);border:1px solid var(--line);}
+  .btn.ghost:hover{border-color:var(--accent);background:var(--accent-soft);}
+  .btn.sm{font-size:13px;padding:8px 14px;}
+
+  /* headline tiles */
+  .tiles{display:grid; grid-template-columns:1.4fr 1fr; gap:16px; margin-bottom:24px;}
+  @media (max-width:640px){.tiles{grid-template-columns:1fr;}}
+  .tile{background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:20px 22px;}
+  .tile .lab{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:10px;}
+  .champ{display:flex; align-items:center; gap:16px;}
+  .champ .em{width:64px;height:64px;flex:none;color:var(--accent);background:var(--paper);border:1px solid var(--line);border-radius:50%;padding:5px;}
+  .champ .em svg{width:100%;height:100%;display:block;}
+  .champ .nm{font-family:var(--serif); font-size:clamp(22px,3.6vw,30px); font-weight:600; line-height:1.1;}
+  .champ .sub{font-size:13px; color:var(--muted); margin-top:3px; font-family:var(--mono); letter-spacing:.1em;}
+  .bignum{font-family:var(--serif); font-size:clamp(40px,9vw,64px); font-weight:600; line-height:1; font-variant-numeric:tabular-nums;}
+  .bignum small{font-family:var(--sans); font-size:15px; color:var(--muted); font-weight:400; margin-left:8px;}
+
+  .sec-h{font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; margin:0 0 14px; font-weight:400; display:flex; align-items:center; justify-content:space-between;}
+
+  /* ranking bars (single-hue magnitude) */
+  .rank{display:flex; flex-direction:column; gap:9px;}
+  .row{display:grid; grid-template-columns:26px 148px 1fr; gap:12px; align-items:center;}
+  @media (max-width:560px){.row{grid-template-columns:22px 96px 1fr; gap:8px;}}
+  .row .rk{font-family:var(--mono); font-size:12px; color:var(--muted); text-align:right; font-variant-numeric:tabular-nums;}
+  .row .nm{font-family:var(--serif); font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .row.first .nm{font-weight:600;}
+  .barwrap{display:flex; align-items:center; gap:10px; min-width:0;}
+  .bar{height:20px; background:var(--accent); border-radius:3px 5px 5px 3px; min-width:2px; transition:width .6s cubic-bezier(.3,.7,.3,1);}
+  .row.first .bar{background:var(--accent);}
+  .row .bar{background:var(--accent-2);}
+  .row.first .bar{background:var(--accent);}
+  .barval{font-family:var(--mono); font-size:13px; color:var(--ink-soft); font-variant-numeric:tabular-nums; white-space:nowrap;}
+  .barval b{color:var(--ink);}
+  .empty{color:var(--muted); font-size:14px; padding:30px 0; text-align:center; font-family:var(--sans);}
+
+  /* axis lean */
+  .axgrid{display:grid; grid-template-columns:1fr 1fr; gap:16px 26px; margin-top:6px;}
+  @media (max-width:560px){.axgrid{grid-template-columns:1fr;}}
+  .ax{}
+  .ax .ends{display:flex; justify-content:space-between; font-size:13px; color:var(--muted); margin-bottom:5px;}
+  .ax .ends .w{color:var(--ink); font-weight:600;}
+  .ax .track{height:9px; background:var(--line-soft); border-radius:5px; position:relative;}
+  .ax .fillL{position:absolute;left:0;top:0;bottom:0;background:var(--accent);border-radius:5px 0 0 5px;transition:width .6s ease;}
+  .ax .mid{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--muted);opacity:.5;}
+  .ax .nums{display:flex; justify-content:space-between; font-family:var(--mono); font-size:11px; color:var(--muted); margin-top:4px; font-variant-numeric:tabular-nums;}
+
+  .card{background:var(--paper-2); border:1px solid var(--line); border-radius:8px; padding:20px 22px; margin-bottom:24px;}
+  .bar-controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:8px;}
+  .muted-note{font-size:12px;color:var(--muted);margin-top:20px;line-height:1.6;}
+  .hidden{display:none !important;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 口令门 -->
+  <section id="gate" class="gate">
+    <div class="em"><svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><rect x="28" y="46" width="44" height="32" rx="4"/><path d="M38 46v-8a12 12 0 0124 0v8"/><circle cx="50" cy="60" r="3.2" fill="currentColor" stroke="none"/><path d="M50 63v6"/></svg></div>
+    <h2>现场统计看板</h2>
+    <p>仅供讲师查看。请输入看板口令。</p>
+    <input id="pass" type="password" inputmode="text" placeholder="看板口令" autocomplete="off">
+    <div class="err" id="gateErr"></div>
+    <button class="btn" id="enterBtn" type="button" style="width:100%">进入看板</button>
+  </section>
+
+  <!-- 看板主体 -->
+  <section id="board" class="hidden">
+    <div class="top">
+      <div>
+        <div class="tag">Fieldwork Persona · Live</div>
+        <h1>田野人格 · 现场分布</h1>
+      </div>
+      <div class="live"><span class="dotlive"></span><span id="liveTxt">自动刷新中</span></div>
+    </div>
+
+    <div class="tiles">
+      <div class="tile">
+        <div class="lab">此刻最多的人格</div>
+        <div class="champ" id="champ"><div class="nm" style="color:var(--muted)">暂无数据</div></div>
+      </div>
+      <div class="tile">
+        <div class="lab">已完成人数</div>
+        <div class="bignum"><span id="total">0</span><small>人</small></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-h"><span>人格分布排行</span><span id="rankNote"></span></div>
+      <div class="rank" id="rank"><div class="empty">还没有人提交——让大家扫码开做吧。</div></div>
+    </div>
+
+    <div class="card">
+      <div class="sec-h">这群人的四轴倾向</div>
+      <div class="axgrid" id="axgrid"></div>
+    </div>
+
+    <div class="bar-controls">
+      <button class="btn ghost sm" id="refreshBtn" type="button">立即刷新</button>
+      <button class="btn ghost sm" id="pauseBtn" type="button">暂停自动刷新</button>
+      <button class="btn ghost sm" id="resetBtn" type="button" style="color:var(--stamp);border-color:var(--stamp)">清空数据（新一场）</button>
+    </div>
+    <p class="muted-note">每 5 秒自动刷新一次。「清空数据」会永久删除本环境已收集的全部结果，用于开始新一场，请谨慎。看板数据仅为匿名的人格类型，不含任何个人信息。</p>
+  </section>
+</div>
+
+<script src="cloudbase.full.js"></script>
+<script>
+(function(){
+  "use strict";
+  var CB_ENV = "renge-d7ghmvw0gaa90f622";
+  var cbReady = null;
+  function cbInit(){
+    if(cbReady) return cbReady;
+    if(typeof cloudbase === "undefined"){ cbReady = Promise.reject(new Error("no-sdk")); return cbReady; }
+    try{
+      var app = cloudbase.init({ env: CB_ENV });
+      var auth = app.auth({ persistence: "local" });
+      var signIn = auth.anonymousAuthProvider ? auth.anonymousAuthProvider().signIn() : auth.signInAnonymously();
+      cbReady = Promise.resolve(signIn).then(function(){ return app; });
+    }catch(e){ cbReady = Promise.reject(e); }
+    return cbReady;
+  }
+  function callApi(data){
+    return cbInit().then(function(app){ return app.callFunction({ name:"personaapi", data:data }); })
+      .then(function(res){ return res.result; });
+  }
+
+  var NAME = {
+    "D-S-O-P":"结构测绘师","D-S-O-A":"问卷指挥官","D-S-I-P":"参与式统计员","D-S-I-A":"田野实验家",
+    "D-G-O-P":"数据淘金者","D-G-O-A":"探索性分析师","D-G-I-P":"众包织网人","D-G-I-A":"混合方法炼金师",
+    "M-S-O-P":"理念型建筑师","M-S-O-A":"访谈解剖师","M-S-I-P":"场域勘探者","M-S-I-A":"日常戏剧观察家",
+    "M-G-O-P":"比较历史行者","M-G-O-A":"扎根拾荒者","M-G-I-P":"江村行脚僧","M-G-I-A":"深描潜水员"
+  };
+  var ICON = {
+    "D-S-O-P":'<path d="M22 70c10-16 46-16 56 0"/><path d="M30 64c8-11 32-11 40 0"/><path d="M38 58c5-7 19-7 24 0"/><circle cx="50" cy="52" r="2.6" fill="currentColor" stroke="none"/>',
+    "D-S-O-A":'<rect x="32" y="28" width="36" height="46" rx="3"/><rect x="42" y="23" width="16" height="9" rx="2.5"/><path d="M38 44l3.5 3.5L47 41"/><path d="M52 45h10"/><path d="M38 56l3.5 3.5L47 53"/><path d="M52 57h10"/>',
+    "D-S-I-P":'<circle cx="50" cy="50" r="13"/><path d="M50 30v-6M50 70v6M30 50h-6M70 50h6M36 36l-4-4M64 64l4 4M64 36l4-4M36 64l-4 4"/><path d="M44 50l4 4 8-9"/>',
+    "D-S-I-A":'<path d="M43 26v15L30 66a4 4 0 003.6 6h32.8a4 4 0 003.6-6L57 41V26"/><path d="M39 26h22"/><path d="M36 58h28"/><circle cx="47" cy="61" r="1.8" fill="currentColor" stroke="none"/><circle cx="55" cy="64" r="1.4" fill="currentColor" stroke="none"/>',
+    "D-G-O-P":'<path d="M28 48h44"/><path d="M31 48a19 12 0 0038 0"/><path d="M72 48l9-6"/><circle cx="45" cy="52" r="2.4" fill="currentColor" stroke="none"/><circle cx="53" cy="55" r="2.4" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="1.8" fill="currentColor" stroke="none"/>',
+    "D-G-O-A":'<path d="M32 28v44h44"/><path d="M36 64l12-10 8 6 18-20"/><circle cx="42" cy="58" r="2" fill="currentColor" stroke="none"/><circle cx="52" cy="48" r="2" fill="currentColor" stroke="none"/><circle cx="62" cy="50" r="2" fill="currentColor" stroke="none"/><circle cx="70" cy="38" r="2" fill="currentColor" stroke="none"/>',
+    "D-G-I-P":'<path d="M34 34L50 50L66 34M50 50L34 68M50 50L66 68M50 50V30"/><circle cx="34" cy="34" r="4"/><circle cx="66" cy="34" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="34" cy="68" r="4"/><circle cx="66" cy="68" r="4"/><circle cx="50" cy="50" r="5"/>',
+    "D-G-I-A":'<circle cx="50" cy="50" r="20"/><path d="M50 30a10 10 0 010 20 10 10 0 000 20"/><circle cx="50" cy="40" r="2" fill="currentColor" stroke="none"/><circle cx="50" cy="60" r="2" fill="currentColor" stroke="none"/>',
+    "M-S-O-P":'<path d="M30 68H64L30 34Z"/><path d="M30 60h5M30 52h5M30 44h5"/><path d="M38 68v-5M46 68v-5M54 68v-5"/>',
+    "M-S-O-A":'<path d="M28 32h44v28H50l-10 10V60H28z"/><path d="M40 41h20M40 51h20M50 37v18"/>',
+    "M-S-I-P":'<rect x="30" y="30" width="40" height="40"/><path d="M30 43.3h40M30 56.6h40M43.3 30v40M56.6 30v40"/><rect x="30" y="30" width="13.3" height="13.3" fill="currentColor" stroke="none" opacity="0.22"/><circle cx="63.3" cy="63.3" r="5" fill="currentColor" stroke="none"/>',
+    "M-S-I-A":'<circle cx="42" cy="45" r="14"/><circle cx="38" cy="43" r="1.6" fill="currentColor" stroke="none"/><circle cx="46" cy="43" r="1.6" fill="currentColor" stroke="none"/><path d="M37 50q5 4 10 0"/><circle cx="62" cy="56" r="12"/><circle cx="58" cy="54" r="1.4" fill="currentColor" stroke="none"/><circle cx="66" cy="54" r="1.4" fill="currentColor" stroke="none"/><path d="M58 62q4-4 8 0"/>',
+    "M-G-O-P":'<path d="M50 72V50M50 50L34 30M50 50L66 30"/><circle cx="34" cy="30" r="3.6"/><circle cx="66" cy="30" r="3.6"/><circle cx="50" cy="72" r="3.6"/><circle cx="50" cy="50" r="2.2" fill="currentColor" stroke="none"/>',
+    "M-G-O-A":'<path d="M26 47h48"/><path d="M50 47V32"/><path d="M50 34c-5-1-8-4-9-8M50 34c5-1 8-4 9-8"/><path d="M50 47c-4 8-10 10-13 20M50 47c4 8 10 10 13 20M50 47v20"/>',
+    "M-G-I-P":'<path d="M28 66h44"/><path d="M32 66V51l9-9 9 9v15"/><path d="M52 66V49l9-10 9 10v17"/><path d="M37 66v-7h5v7"/>',
+    "M-G-I-A":'<rect x="31" y="43" width="38" height="16" rx="8"/><path d="M31 51h-5M69 51h5"/><path d="M50 59v6"/><circle cx="60" cy="36" r="2.6"/><circle cx="67" cy="30" r="2"/><circle cx="55" cy="32" r="1.6"/>'
+  };
+  var AXES = [
+    {L:"量化实证",R:"质性阐释",lk:"D",rk:"M",cn:"数据取向"},
+    {L:"预设结构",R:"扎根涌现",lk:"S",rk:"G",cn:"进场方式"},
+    {L:"深度卷入",R:"保持距离",lk:"I",rk:"O",cn:"关系距离"},
+    {L:"宏观结构",R:"微观能动",lk:"P",rk:"A",cn:"解释旨归"}
+  ];
+
+  var el = function(id){return document.getElementById(id);};
+  var PASS = "";
+  var timer = null, paused = false;
+
+  function emblemSvg(key){
+    return '<svg viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+(ICON[key]||'')+'</svg>';
+  }
+
+  el("enterBtn").addEventListener("click", tryEnter);
+  el("pass").addEventListener("keydown", function(e){ if(e.key==="Enter") tryEnter(); });
+
+  function apiGet(action){
+    return callApi({ action:action, pass:PASS });
+  }
+
+  function tryEnter(){
+    PASS = el("pass").value.trim();
+    if(!PASS){ el("gateErr").textContent = "请输入口令"; return; }
+    el("gateErr").textContent = "正在验证…";
+    apiGet("summary").then(function(d){
+      if(d && d.ok){
+        el("gate").classList.add("hidden");
+        el("board").classList.remove("hidden");
+        render(d);
+        startAuto();
+      } else {
+        el("gateErr").textContent = "口令不对，再试一次。";
+      }
+    }).catch(function(){ el("gateErr").textContent = "连接失败，检查网络后重试。"; });
+  }
+
+  function startAuto(){
+    if(timer) clearInterval(timer);
+    timer = setInterval(function(){ if(!paused) refresh(); }, 5000);
+  }
+  function refresh(){
+    apiGet("summary").then(function(d){ if(d && d.ok) render(d); }).catch(function(){});
+  }
+
+  el("refreshBtn").addEventListener("click", refresh);
+  el("pauseBtn").addEventListener("click", function(){
+    paused = !paused;
+    this.textContent = paused ? "继续自动刷新" : "暂停自动刷新";
+    el("liveTxt").textContent = paused ? "已暂停" : "自动刷新中";
+    el("liveTxt").previousElementSibling.style.animationPlayState = paused ? "paused" : "running";
+  });
+  el("resetBtn").addEventListener("click", function(){
+    if(!confirm("确定要清空本环境已收集的全部结果吗？此操作不可撤销，一般用于开始新一场。")) return;
+    apiGet("reset").then(function(d){
+      if(d && d.ok){ refresh(); } else { alert("清空失败："+((d&&d.err)||"未知错误")); }
+    }).catch(function(){ alert("清空失败：连接错误"); });
+  });
+
+  function render(d){
+    var counts = d.counts || {};
+    var total = d.total || 0;
+    el("total").textContent = total;
+
+    var entries = Object.keys(counts).map(function(k){ return {k:k, n:counts[k]}; })
+      .sort(function(a,b){ return b.n - a.n || (NAME[a.k]<NAME[b.k]?-1:1); });
+
+    // 冠军
+    if(entries.length){
+      var top = entries[0];
+      el("champ").innerHTML =
+        '<div class="em">'+emblemSvg(top.k)+'</div>'+
+        '<div><div class="nm">'+(NAME[top.k]||top.k)+'</div>'+
+        '<div class="sub">'+top.k.replace(/-/g,"·")+' · '+top.n+" 人 · "+pct(top.n,total)+'</div></div>';
+    } else {
+      el("champ").innerHTML = '<div class="nm" style="color:var(--muted)">暂无数据</div>';
+    }
+
+    // 排行
+    var rank = el("rank");
+    if(!entries.length){
+      rank.innerHTML = '<div class="empty">还没有人提交——让大家扫码开做吧。</div>';
+      el("rankNote").textContent = "";
+    } else {
+      var max = entries[0].n;
+      el("rankNote").textContent = "共 "+entries.length+" 种出现";
+      rank.innerHTML = entries.map(function(e, i){
+        var w = Math.max(2, Math.round(e.n / max * 100));
+        return '<div class="row'+(i===0?' first':'')+'">'+
+          '<div class="rk">'+(i+1)+'</div>'+
+          '<div class="nm" title="'+(NAME[e.k]||e.k)+'">'+(NAME[e.k]||e.k)+'</div>'+
+          '<div class="barwrap"><div class="bar" style="width:'+w+'%"></div>'+
+          '<div class="barval"><b>'+e.n+'</b> · '+pct(e.n,total)+'</div></div>'+
+        '</div>';
+      }).join("");
+    }
+
+    // 四轴倾向
+    var axis = d.axis || {};
+    el("axgrid").innerHTML = AXES.map(function(a){
+      var l = axis[a.lk]||0, r = axis[a.rk]||0, s = l+r;
+      var lp = s? Math.round(l/s*100) : 50;
+      var lw = l>=r;
+      return '<div class="ax"><div class="ends"><span class="'+(lw?'w':'')+'">'+a.L+'</span>'+
+        '<span class="'+(!lw&&s?'w':'')+'">'+a.R+'</span></div>'+
+        '<div class="track"><div class="fillL" style="width:'+lp+'%"></div><div class="mid"></div></div>'+
+        '<div class="nums"><span>'+l+'</span><span>'+a.cn+'</span><span>'+r+'</span></div></div>';
+    }).join("");
+  }
+
+  function pct(n, total){ return total? Math.round(n/total*100)+"%" : "0%"; }
+})();
+</script>
+</body>
+</html>

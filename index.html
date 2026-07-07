@@ -11,8 +11,7 @@
   :root{
     --paper:#f5f4ef; --paper-2:#efeee7; --ink:#22272c; --ink-soft:#4b5158;
     --muted:#6c7178; --line:#d9d5c9; --line-soft:#e5e2d8;
-    --accent:#256b62; --accent-soft:#e0ebe7; --accent-ink:#1b504a;
-    --stamp:#b0563f;
+    --accent:#256b62; --accent-soft:#e0ebe7; --accent-ink:#1b504a; --stamp:#b0563f;
     --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif SC",Georgia,serif;
     --sans:"PingFang SC","Microsoft YaHei","Hiragino Sans GB","Noto Sans SC",system-ui,sans-serif;
     --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
@@ -21,8 +20,7 @@
     :root{
       --paper:#16191d; --paper-2:#1c2025; --ink:#e8e6df; --ink-soft:#c3c1b8;
       --muted:#8c9198; --line:#31363c; --line-soft:#262b30;
-      --accent:#5fb3a6; --accent-soft:#1e2c2a; --accent-ink:#8fd0c4;
-      --stamp:#d1745c;
+      --accent:#5fb3a6; --accent-soft:#1e2c2a; --accent-ink:#8fd0c4; --stamp:#d1745c;
     }
   }
   :root[data-theme="light"]{
@@ -47,64 +45,48 @@
   }
   .wrap{max-width:660px; margin:0 auto; padding:32px 22px 72px; min-height:100vh;}
 
-  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em;
-    text-transform:uppercase; color:var(--accent); margin:0 0 6px;}
-  h1{font-family:var(--serif); font-weight:600; font-size:clamp(28px,7vw,40px);
-    line-height:1.2; margin:0 0 14px; text-wrap:balance; letter-spacing:.01em;}
+  .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.22em; text-transform:uppercase; color:var(--accent); margin:0 0 6px;}
+  h1{font-family:var(--serif); font-weight:600; font-size:clamp(28px,7vw,40px); line-height:1.2; margin:0 0 14px; text-wrap:balance; letter-spacing:.01em;}
   h2{font-family:var(--serif); font-weight:600; margin:0; text-wrap:balance;}
   p{margin:0 0 14px;}
 
-  .topbar{display:flex; align-items:center; justify-content:space-between;
-    font-family:var(--mono); font-size:12px; letter-spacing:.12em; color:var(--muted);
-    padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:26px;}
+  .topbar{display:flex; align-items:center; justify-content:space-between; font-family:var(--mono); font-size:12px; letter-spacing:.12em; color:var(--muted); padding-bottom:10px; border-bottom:1px solid var(--line); margin-bottom:26px;}
   .topbar .brand{color:var(--ink-soft);}
-  .theme-btn{background:none; border:1px solid var(--line); color:var(--muted);
-    font-family:var(--mono); font-size:11px; letter-spacing:.1em; padding:3px 9px;
-    border-radius:2px; cursor:pointer;}
+  .theme-btn{background:none; border:1px solid var(--line); color:var(--muted); font-family:var(--mono); font-size:11px; letter-spacing:.1em; padding:3px 9px; border-radius:2px; cursor:pointer;}
   .theme-btn:hover{border-color:var(--accent); color:var(--accent);}
 
   .progress-track{height:2px; background:var(--line-soft); position:relative; margin:-14px 0 30px;}
-  .progress-fill{position:absolute; inset:0 auto 0 0; background:var(--accent);
-    width:0%; transition:width .35s ease;}
+  .progress-fill{position:absolute; inset:0 auto 0 0; background:var(--accent); width:0%; transition:width .35s ease;}
 
   .lede{font-size:17px; color:var(--ink-soft); max-width:56ch;}
   .axes{list-style:none; padding:0; margin:24px 0 30px; border-top:1px solid var(--line);}
-  .axes li{display:flex; gap:14px; align-items:baseline; padding:13px 2px;
-    border-bottom:1px solid var(--line-soft);}
+  .axes li{display:flex; gap:14px; align-items:baseline; padding:13px 2px; border-bottom:1px solid var(--line-soft);}
   .axes .no{font-family:var(--mono); font-size:12px; color:var(--accent); flex:none; width:22px;}
   .axes .pair{font-family:var(--serif); font-size:16px;}
   .axes .pair b{font-weight:600;}
   .axes .pair .vs{color:var(--muted); font-family:var(--sans); font-size:13px; margin:0 7px;}
   .axes .desc{display:block; font-size:13px; color:var(--muted); margin-top:2px; font-family:var(--sans);}
 
-  .btn{display:inline-flex; align-items:center; gap:10px; cursor:pointer;
-    background:var(--accent); color:#fff; border:none; font-family:var(--sans);
-    font-size:16px; font-weight:500; padding:13px 26px; border-radius:3px;
-    letter-spacing:.02em; transition:background .2s, transform .1s;}
+  .btn{display:inline-flex; align-items:center; gap:10px; cursor:pointer; background:var(--accent); color:#fff; border:none; font-family:var(--sans); font-size:16px; font-weight:500; padding:13px 26px; border-radius:3px; letter-spacing:.02em; transition:background .2s, transform .1s;}
   .btn:hover{background:var(--accent-ink);}
   .btn:active{transform:translateY(1px);}
   .btn.ghost{background:none; color:var(--accent); border:1px solid var(--line); font-size:14px; padding:10px 18px;}
   .btn.ghost:hover{border-color:var(--accent); background:var(--accent-soft);}
 
   .meta-note{font-size:12.5px; color:var(--muted); margin-top:18px; line-height:1.6;}
-  .link{color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line);
-    cursor:pointer; font-size:14px;}
+  .link{color:var(--accent); text-decoration:none; border-bottom:1px solid var(--line); cursor:pointer; font-size:14px;}
   .link:hover{border-color:var(--accent);}
 
-  /* question + likert scale */
   .q-num{font-family:var(--mono); font-size:12px; letter-spacing:.16em; color:var(--muted); margin-bottom:14px;}
   .q-num b{color:var(--accent);}
-  .q-axis{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent);
-    text-transform:uppercase; float:right;}
+  .q-axis{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--accent); text-transform:uppercase; float:right;}
   .q-stem{font-family:var(--serif); font-size:23px; line-height:1.45; margin:0 0 34px; text-wrap:balance;}
 
-  .scale{display:flex; align-items:center; justify-content:center; gap:clamp(10px,4vw,20px);
-    margin:8px 0 4px;}
+  .scale{display:flex; align-items:center; justify-content:center; gap:clamp(10px,4vw,20px); margin:8px 0 4px;}
   .scale .end{font-size:13px; color:var(--muted); flex:none; width:34px; text-align:center; line-height:1.25;}
   .scale .end.agree{color:var(--accent);}
   .scale .end.dis{color:var(--stamp);}
-  .lk{border-radius:50%; background:none; cursor:pointer; flex:none; padding:0;
-    transition:transform .12s, background .12s, border-color .12s;}
+  .lk{border-radius:50%; background:none; cursor:pointer; flex:none; padding:0; transition:transform .12s, background .12s, border-color .12s;}
   .lk:hover{transform:scale(1.12);}
   .lk:active{transform:scale(.94);}
   .lk.a2{width:38px;height:38px;border:2px solid var(--accent);}
@@ -114,7 +96,7 @@
   .lk.d2{width:38px;height:38px;border:2px solid var(--stamp);}
   .lk.a2:hover,.lk.a1:hover{background:var(--accent-soft);border-color:var(--accent);opacity:1;}
   .lk.n0:hover{background:var(--line-soft);opacity:1;}
-  .lk.d1:hover,.lk.d2:hover{background:var(--accent-soft);border-color:var(--stamp);opacity:1;filter:none;}
+  .lk.d1:hover,.lk.d2:hover{background:var(--accent-soft);border-color:var(--stamp);opacity:1;}
   .scale-help{text-align:center; font-size:12px; color:var(--muted); margin-top:16px; font-family:var(--mono); letter-spacing:.08em;}
   .qback{margin-top:30px; text-align:center;}
   .qback .link{font-family:var(--mono); font-size:12px; letter-spacing:.1em;}
@@ -124,59 +106,55 @@
   @media (prefers-reduced-motion:reduce){.fade{animation:none;} .progress-fill,.lk,.dim .knob{transition:none;}}
 
   /* result */
-  .card{background:var(--paper-2); border:1px solid var(--line); border-radius:6px;
-    padding:30px 26px; position:relative; overflow:hidden;}
+  .card{background:var(--paper-2); border:1px solid var(--line); border-radius:6px; padding:28px 26px; position:relative; overflow:hidden;}
   .card::before{content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--accent);}
-  .r-kicker{font-family:var(--mono); font-size:12px; letter-spacing:.18em; color:var(--muted);
-    text-transform:uppercase; margin-bottom:8px;}
-  .r-title{font-family:var(--serif); font-size:clamp(30px,8vw,44px); font-weight:600;
-    line-height:1.1; margin:0 0 8px;}
-  .r-sign{font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink-soft);
-    margin:16px 0 0; padding-left:14px; border-left:2px solid var(--accent);}
-  .r-portrait{font-size:16px; color:var(--ink-soft); margin-top:20px;}
-  .master{display:flex; gap:14px; align-items:baseline; margin-top:22px; padding-top:18px;
-    border-top:1px solid var(--line);}
-  .master .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--muted);
-    text-transform:uppercase; flex:none; width:56px;}
+  .r-head{display:flex; gap:20px; align-items:center;}
+  .emblem{width:96px; height:96px; flex:none; color:var(--accent); background:var(--paper); border-radius:50%; border:1px solid var(--line); padding:6px; box-shadow:0 1px 0 var(--line-soft);}
+  .emblem svg{width:100%; height:100%; display:block;}
+  .r-headtext{min-width:0;}
+  .r-kicker{font-family:var(--mono); font-size:12px; letter-spacing:.16em; color:var(--muted); text-transform:uppercase; margin-bottom:6px;}
+  .r-title{font-family:var(--serif); font-size:clamp(28px,7.5vw,40px); font-weight:600; line-height:1.1; margin:0;}
+  .r-sign{font-family:var(--serif); font-style:italic; font-size:18px; color:var(--ink-soft); margin:18px 0 0; padding-left:14px; border-left:2px solid var(--accent);}
+  .r-portrait{font-size:16px; color:var(--ink-soft); margin-top:18px;}
+  .master{display:flex; gap:14px; align-items:baseline; margin-top:20px; padding-top:16px; border-top:1px solid var(--line);}
+  .master .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.14em; color:var(--muted); text-transform:uppercase; flex:none; width:56px;}
   .master .val{font-family:var(--serif); font-size:17px;}
   .master .book{color:var(--muted); font-size:14px; font-family:var(--sans);}
+  @media (max-width:460px){ .r-head{flex-direction:column; text-align:center; gap:14px;} .r-sign{text-align:left;} }
 
   .dims{margin-top:26px;}
-  .dims h3{font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--muted);
-    text-transform:uppercase; margin:0 0 16px; font-weight:400;}
+  .dims h3, .sec-h{font-family:var(--mono); font-size:12px; letter-spacing:.14em; color:var(--muted); margin:0 0 16px; font-weight:400; text-transform:uppercase;}
   .dim{margin-bottom:18px;}
   .dim .ends{display:flex; justify-content:space-between; font-size:13px; margin-bottom:6px;}
   .dim .ends span{color:var(--muted);}
   .dim .ends .win{color:var(--ink); font-weight:600;}
   .dim .track{height:8px; background:var(--line-soft); border-radius:5px; position:relative;}
-  .dim .knob{position:absolute; top:50%; width:16px; height:16px; border-radius:50%;
-    background:var(--accent); border:3px solid var(--paper-2); transform:translate(-50%,-50%);
-    transition:left .5s cubic-bezier(.3,.7,.3,1);}
-  .dim .axname{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted);
-    text-align:center; margin-top:5px; text-transform:uppercase;}
+  .dim .knob{position:absolute; top:50%; width:16px; height:16px; border-radius:50%; background:var(--accent); border:3px solid var(--paper-2); transform:translate(-50%,-50%); transition:left .5s cubic-bezier(.3,.7,.3,1);}
+  .dim .axname{font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; color:var(--muted); text-align:center; margin-top:5px; text-transform:uppercase;}
 
   .two{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px;}
   @media (max-width:520px){.two{grid-template-columns:1fr;}}
-  .box{background:var(--paper); border:1px solid var(--line-soft); border-radius:5px; padding:16px 16px;}
-  .box .h{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:8px;}
+  .box{background:var(--paper); border:1px solid var(--line-soft); border-radius:5px; padding:18px 18px;}
+  .box .h{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; margin-bottom:9px; display:flex; align-items:center; gap:7px;}
   .box.up .h{color:var(--accent);}
   .box.down .h{color:var(--stamp);}
-  .box p{margin:0; font-size:14.5px; color:var(--ink-soft); line-height:1.6;}
+  .box .h .dot{width:7px; height:7px; border-radius:50%; background:currentColor; flex:none;}
+  .box p{margin:0; font-size:14.5px; color:var(--ink-soft); line-height:1.66;}
 
-  .partner{margin-top:16px; background:var(--accent-soft); border:1px solid var(--line-soft);
-    border-radius:5px; padding:16px 18px;}
-  .partner .h{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase;
-    color:var(--accent); margin-bottom:6px;}
-  .partner .pname{font-family:var(--serif); font-size:18px; font-weight:600;}
-  .partner .pwhy{font-size:14px; color:var(--ink-soft); margin-top:4px;}
+  .partner{margin-top:24px; background:var(--accent-soft); border:1px solid var(--line-soft); border-radius:6px; padding:20px 20px;}
+  .partner .h{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); margin-bottom:12px;}
+  .partner .pcombo{display:flex; gap:16px; align-items:center; margin-bottom:12px;}
+  .partner .pemblem{width:60px; height:60px; flex:none; color:var(--accent); background:var(--paper); border-radius:50%; border:1px solid var(--line); padding:5px;}
+  .partner .pemblem svg{width:100%; height:100%; display:block;}
+  .partner .pname{font-family:var(--serif); font-size:20px; font-weight:600;}
+  .partner .pcode{font-family:var(--mono); font-size:11px; letter-spacing:.2em; color:var(--muted); margin-top:2px;}
+  .partner .pwhy{font-size:14.5px; color:var(--ink-soft); line-height:1.66; margin:0;}
 
   .actions{display:flex; gap:12px; flex-wrap:wrap; margin-top:28px; align-items:center;}
 
-  .overlay{position:fixed; inset:0; background:rgba(0,0,0,.5); display:none;
-    align-items:flex-start; justify-content:center; padding:28px 18px; overflow:auto; z-index:50;}
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,.5); display:none; align-items:flex-start; justify-content:center; padding:28px 18px; overflow:auto; z-index:50;}
   .overlay.on{display:flex;}
-  .sheet{background:var(--paper); border:1px solid var(--line); border-radius:8px;
-    max-width:600px; width:100%; padding:28px 26px; margin:auto;}
+  .sheet{background:var(--paper); border:1px solid var(--line); border-radius:8px; max-width:600px; width:100%; padding:28px 26px; margin:auto;}
   .sheet h2{font-family:var(--serif); font-size:24px; margin-bottom:6px;}
   .sheet .sub{color:var(--muted); font-size:13px; margin-bottom:18px;}
   .tlist{list-style:none; padding:0; margin:0;}
@@ -186,8 +164,7 @@
   .tlist .td{font-size:14px; color:var(--ink-soft); line-height:1.55;}
   .sheet .close{margin-top:22px;}
 
-  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--line);
-    font-size:12px; color:var(--muted); line-height:1.6;}
+  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); font-size:12px; color:var(--muted); line-height:1.6;}
   .hidden{display:none !important;}
 </style>
 
@@ -197,7 +174,6 @@
     <button class="theme-btn" id="themeBtn" type="button">切换主题</button>
   </div>
 
-  <!-- ============ INTRO ============ -->
   <section id="intro">
     <div class="progress-track"><div class="progress-fill" style="width:0%"></div></div>
     <p class="eyebrow">Fieldwork Persona Test · 24 题</p>
@@ -215,13 +191,11 @@
     <p class="meta-note">24 道陈述 · 每题从「非常同意」到「非常不同意」五挡里选一挡 · 约 4 分钟<br>四条轴没有优劣，凭第一直觉就好 · <span class="link" id="teacherLink1">给讲师的现场玩法 ↗</span></p>
   </section>
 
-  <!-- ============ QUIZ ============ -->
   <section id="quiz" class="hidden">
     <div class="progress-track"><div class="progress-fill" id="pfill" style="width:0%"></div></div>
     <div id="qbody"></div>
   </section>
 
-  <!-- ============ RESULT ============ -->
   <section id="result" class="hidden">
     <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
     <div id="rbody"></div>
@@ -230,7 +204,6 @@
     </footer>
   </section>
 
-  <!-- ============ TEACHER OVERLAY ============ -->
   <div class="overlay" id="overlay">
     <div class="sheet">
       <h2>给讲师：五个现场玩法</h2>
@@ -240,16 +213,32 @@
         <li><span class="tn">2</span><div><span class="tt">互补拼图</span><span class="td">每组尽量凑齐互补人格（如「深描潜水员」配「结构测绘师」），给一个真实课题，讨论这两种人在同一项目里怎么分工、怎么吵架。</span></div></li>
         <li><span class="tn">3</span><div><span class="tt">祖师爷接龙</span><span class="td">抽到的祖师爷，请学员用一句话说他最大的方法论主张，讲师顺势把费孝通、韦伯、格尔茨们串成一部学科小史。</span></div></li>
         <li><span class="tn">4</span><div><span class="tt">盲区互救</span><span class="td">两两交换结果，念出对方的「盲区」，各自讲一个自己田野里真踩过的坑——盲区不是缺陷，是需要搭档的地方。</span></div></li>
-        <li><span class="tn">5</span><div><span class="tt">落点：没有最好的人格</span><span class="td">收尾点题：四条轴都是真实张力、没有优劣，真正的高手能按研究问题在光谱上移动。这既是测试的教学落点，也是让学员放下「我是不是选错了」的定心丸。</span></div></li>
+        <li><span class="tn">5</span><div><span class="tt">看板揭晓</span><span class="td">现场打开统计看板，揭晓「今天哪种人格最多」，顺势讨论：我们这群人的方法论偏好，会让我们集体看见什么、又集体漏掉什么？</span></div></li>
       </ul>
       <button class="btn ghost close" id="closeOverlay" type="button">明白了，关闭</button>
     </div>
   </div>
 </div>
 
+<script src="cloudbase.full.js"></script>
 <script>
 (function(){
   "use strict";
+
+  // —— 统计后端：CloudBase 云函数（做完匿名上报结果）——
+  var CB_ENV = "renge-d7ghmvw0gaa90f622";
+  var cbReady = null;
+  function cbInit(){
+    if(cbReady) return cbReady;
+    if(typeof cloudbase === "undefined"){ cbReady = Promise.reject(new Error("no-sdk")); return cbReady; }
+    try{
+      var app = cloudbase.init({ env: CB_ENV });
+      var auth = app.auth({ persistence: "local" });
+      var signIn = auth.anonymousAuthProvider ? auth.anonymousAuthProvider().signIn() : auth.signInAnonymously();
+      cbReady = Promise.resolve(signIn).then(function(){ return app; });
+    }catch(e){ cbReady = Promise.reject(e); }
+    return cbReady;
+  }
 
   var AX = [
     {id:1, cn:"数据取向", L:{k:"D",label:"量化实证"}, R:{k:"M",label:"质性阐释"}},
@@ -258,30 +247,25 @@
     {id:4, cn:"解释旨归", L:{k:"P",label:"宏观结构"}, R:{k:"A",label:"微观能动"}}
   ];
 
-  // dir = 认同这句话，会把你推向哪一端（L 或 R）
   var Q = [
-    // 维度一 数据取向
     {ax:0, dir:"L", stem:"Excel 表格排得整整齐齐的那一刻，我会有一种莫名的踏实感。"},
     {ax:0, dir:"R", stem:"比起「85% 的受访者表示……」，我更愿意开口讲「有位老人跟我说……」。"},
     {ax:0, dir:"L", stem:"「数字不会说谎」这句话，我基本认同。"},
     {ax:0, dir:"R", stem:"碰到一个怎么都对不上的奇葩个案，我不想把它删掉，我想请它吃个饭好好聊聊。"},
     {ax:0, dir:"L", stem:"要我一句话概括一个村子，我宁可甩个统计指标，也不想只讲一个故事。"},
     {ax:0, dir:"R", stem:"我总觉得，最要紧的东西，恰恰是问卷量不出来的那部分。"},
-    // 维度二 进场方式
     {ax:1, dir:"L", stem:"下田野之前，把问卷和提纲都打印得妥妥的，我心里才有底。"},
     {ax:1, dir:"R", stem:"计划赶不上变化——我更信「先泡进去，问题自己会冒出来」。"},
     {ax:1, dir:"L", stem:"访谈提纲对我来说是「必须问完的清单」，不是「随便看看的参考」。"},
     {ax:1, dir:"R", stem:"对方聊着聊着跑题了，我心里其实偷着乐——跑题里常常藏着金子。"},
     {ax:1, dir:"L", stem:"开题的时候，变量和指标定义得越死，我越安心。"},
     {ax:1, dir:"R", stem:"好理论不是我背下去的，是从材料里自己长出来的。"},
-    // 维度三 关系距离
     {ax:2, dir:"L", stem:"在村里被大家当成「自己人」、能一起上桌吃席，是我田野做得好的标志。"},
     {ax:2, dir:"L", stem:"被访者说着说着哭了，我会先放下本子陪着，笔记什么的往后稍稍。"},
     {ax:2, dir:"R", stem:"我更怕自己「卷得太深、丧失判断」，而不是「站得太远、看不真切」。"},
     {ax:2, dir:"R", stem:"离开田野那天，我大概率是松一口气，而不是舍不得。"},
     {ax:2, dir:"L", stem:"我信那句「只有成为他们，才能真正懂他们」。"},
     {ax:2, dir:"R", stem:"我的田野笔记里，最好别冒出太多「我」——尽量客观。"},
-    // 维度四 解释旨归
     {ax:3, dir:"L", stem:"一个人过得难，我第一反应是去看制度和大环境，而不是他自己的选择。"},
     {ax:3, dir:"R", stem:"比起「这个社会是怎么运转的」，我更想搞懂「这个具体的人是怎么活的」。"},
     {ax:3, dir:"L", stem:"看到一个特别动人的个案，我会忍不住想：它到底能代表多大范围？"},
@@ -290,84 +274,158 @@
     {ax:3, dir:"R", stem:"真正打动我的结论，是那种让人读懂了一个具体的人或群体的。"}
   ];
 
+  // 16 枚符号徽章（viewBox 0 0 100 100，线描）
+  var ICON = {
+    "D-S-O-P":'<path d="M22 70c10-16 46-16 56 0"/><path d="M30 64c8-11 32-11 40 0"/><path d="M38 58c5-7 19-7 24 0"/><circle cx="50" cy="52" r="2.6" fill="currentColor" stroke="none"/>',
+    "D-S-O-A":'<rect x="32" y="28" width="36" height="46" rx="3"/><rect x="42" y="23" width="16" height="9" rx="2.5"/><path d="M38 44l3.5 3.5L47 41"/><path d="M52 45h10"/><path d="M38 56l3.5 3.5L47 53"/><path d="M52 57h10"/>',
+    "D-S-I-P":'<circle cx="50" cy="50" r="13"/><path d="M50 30v-6M50 70v6M30 50h-6M70 50h6M36 36l-4-4M64 64l4 4M64 36l4-4M36 64l-4 4"/><path d="M44 50l4 4 8-9"/>',
+    "D-S-I-A":'<path d="M43 26v15L30 66a4 4 0 003.6 6h32.8a4 4 0 003.6-6L57 41V26"/><path d="M39 26h22"/><path d="M36 58h28"/><circle cx="47" cy="61" r="1.8" fill="currentColor" stroke="none"/><circle cx="55" cy="64" r="1.4" fill="currentColor" stroke="none"/>',
+    "D-G-O-P":'<path d="M28 48h44"/><path d="M31 48a19 12 0 0038 0"/><path d="M72 48l9-6"/><circle cx="45" cy="52" r="2.4" fill="currentColor" stroke="none"/><circle cx="53" cy="55" r="2.4" fill="currentColor" stroke="none"/><circle cx="50" cy="50" r="1.8" fill="currentColor" stroke="none"/>',
+    "D-G-O-A":'<path d="M32 28v44h44"/><path d="M36 64l12-10 8 6 18-20"/><circle cx="42" cy="58" r="2" fill="currentColor" stroke="none"/><circle cx="52" cy="48" r="2" fill="currentColor" stroke="none"/><circle cx="62" cy="50" r="2" fill="currentColor" stroke="none"/><circle cx="70" cy="38" r="2" fill="currentColor" stroke="none"/>',
+    "D-G-I-P":'<path d="M34 34L50 50L66 34M50 50L34 68M50 50L66 68M50 50V30"/><circle cx="34" cy="34" r="4"/><circle cx="66" cy="34" r="4"/><circle cx="50" cy="30" r="4"/><circle cx="34" cy="68" r="4"/><circle cx="66" cy="68" r="4"/><circle cx="50" cy="50" r="5"/>',
+    "D-G-I-A":'<circle cx="50" cy="50" r="20"/><path d="M50 30a10 10 0 010 20 10 10 0 000 20"/><circle cx="50" cy="40" r="2" fill="currentColor" stroke="none"/><circle cx="50" cy="60" r="2" fill="currentColor" stroke="none"/>',
+    "M-S-O-P":'<path d="M30 68H64L30 34Z"/><path d="M30 60h5M30 52h5M30 44h5"/><path d="M38 68v-5M46 68v-5M54 68v-5"/>',
+    "M-S-O-A":'<path d="M28 32h44v28H50l-10 10V60H28z"/><path d="M40 41h20M40 51h20M50 37v18"/>',
+    "M-S-I-P":'<rect x="30" y="30" width="40" height="40"/><path d="M30 43.3h40M30 56.6h40M43.3 30v40M56.6 30v40"/><rect x="30" y="30" width="13.3" height="13.3" fill="currentColor" stroke="none" opacity="0.22"/><circle cx="63.3" cy="63.3" r="5" fill="currentColor" stroke="none"/>',
+    "M-S-I-A":'<circle cx="42" cy="45" r="14"/><circle cx="38" cy="43" r="1.6" fill="currentColor" stroke="none"/><circle cx="46" cy="43" r="1.6" fill="currentColor" stroke="none"/><path d="M37 50q5 4 10 0"/><circle cx="62" cy="56" r="12"/><circle cx="58" cy="54" r="1.4" fill="currentColor" stroke="none"/><circle cx="66" cy="54" r="1.4" fill="currentColor" stroke="none"/><path d="M58 62q4-4 8 0"/>',
+    "M-G-O-P":'<path d="M50 72V50M50 50L34 30M50 50L66 30"/><circle cx="34" cy="30" r="3.6"/><circle cx="66" cy="30" r="3.6"/><circle cx="50" cy="72" r="3.6"/><circle cx="50" cy="50" r="2.2" fill="currentColor" stroke="none"/>',
+    "M-G-O-A":'<path d="M26 47h48"/><path d="M50 47V32"/><path d="M50 34c-5-1-8-4-9-8M50 34c5-1 8-4 9-8"/><path d="M50 47c-4 8-10 10-13 20M50 47c4 8 10 10 13 20M50 47v20"/>',
+    "M-G-I-P":'<path d="M28 66h44"/><path d="M32 66V51l9-9 9 9v15"/><path d="M52 66V49l9-10 9 10v17"/><path d="M37 66v-7h5v7"/>',
+    "M-G-I-A":'<rect x="31" y="43" width="38" height="16" rx="8"/><path d="M31 51h-5M69 51h5"/><path d="M50 59v6"/><circle cx="60" cy="36" r="2.6"/><circle cx="67" cy="30" r="2"/><circle cx="55" cy="32" r="1.6"/>'
+  };
+
   var T = {
     "D-S-O-P":{name:"结构测绘师", master:"埃米尔·涂尔干", book:"《自杀论》",
       sign:"给我一张表，我还你一条社会规律。",
       portrait:"你天生不信轶事，只信能被复现的模式。带着清晰的假设进场，冷静地测量，最终想画出社会结构的等高线图。",
-      up:"抽象与概括能力强，结论可复现、能推广。", down:"容易把活人算成变量，漏掉数字背后的意义。", partner:"M-G-I-A"},
+      up:"你的抽象与概括能力是稀缺的：能把一团乱麻的社会现象，压缩成几个可测量的变量、一条能被别人复现的规律。别人还在讲故事，你已经在谈趋势、谈显著性、谈普遍机制——这让你的结论走得远、立得住、经得起追问。",
+      down:"数字的整齐，常常是以牺牲血肉为代价的。你容易把活人算成一行行样本，把量表答不出来的东西默认为「不重要」，从而错过那些恰恰藏在异常值、沉默和字里行间的真问题。",
+      partner:"M-G-I-A"},
     "D-S-O-A":{name:"问卷指挥官", master:"保罗·拉扎斯菲尔德", book:"《人民的选择》",
       sign:"请在下列选项中，选择最符合您情况的一项。",
       portrait:"你相信标准化的力量——一份设计精良的问卷，能让上千个体的态度整齐排队。你要的是干净、可比、能跑回归的数据。",
-      up:"测量严谨，执行力强，样本代表性意识到位。", down:"问卷问不出你没预设到的东西，容易与意外擦肩。", partner:"M-G-O-A"},
+      up:"你把「测量」这件事做到了极致：问题怎么问不诱导、选项怎么设不遗漏、样本怎么抽有代表性，你都门儿清。正因如此，你的数据经得起统计检验，也经得起同行挑刺——这是一切定量结论的地基。",
+      down:"问卷是一张预先织好的网，只能捞到你事先想到的鱼。凡是你没设计进选项里的东西，它就永远问不出来；受访者真实、复杂、拧巴的那一面，常常在标准化的格子里被抹平。",
+      partner:"M-G-O-A"},
     "D-S-I-P":{name:"参与式统计员", master:"库尔特·勒温", book:"行动研究纲领",
       sign:"边干预，边测量，边改变社会。",
       portrait:"你不满足于旁观——带着量表下场，一边推动改变一边收集证据，想用硬数据证明干预真的有效，并指向更大的结构性改善。",
-      up:"研究与行动结合，成果能落地、能问责。", down:"既下场又量化，双重角色容易互相打架。", partner:"M-S-I-A"},
+      up:"你把「研究」和「行动」焊在了一起：不满足于解释世界，还要拿数据去改变它，并且让改变的效果可测量、可问责。这种把知识直接变成社会效益的能力，是纯书斋研究者给不出的。",
+      down:"一个人同时当运动员和裁判，天然容易打架。你既想推动改变、又想客观测量，立场与角色的双重身份常常互相拉扯，让你既难完全抽离、又难全情投入。",
+      partner:"M-S-I-A"},
     "D-S-I-A":{name:"田野实验家", master:"班纳吉 & 迪弗洛", book:"《贫穷的本质》",
       sign:"想知道什么有用？做个随机对照。",
       portrait:"你把村庄当实验室，亲自下场设计干预、随机分组，用最硬的因果证据回答「到底什么管用」这种具体问题。",
-      up:"因果识别干净，对个体层面的政策效果最有说服力。", down:"外部效度存疑，实验之外的复杂世界会反扑。", partner:"M-S-I-P"},
+      up:"你手里握着社会科学最锋利的一把刀——随机对照。别人争论「到底是 A 导致了 B，还是反过来」时，你直接用干净的因果识别一锤定音，让「有没有用」不再靠猜、而是靠证据。",
+      down:"实验室里成立的，搬到真实世界未必成立。你的干净因果往往以牺牲外部效度为代价：换个村子、换个情境、换个尺度，那个漂亮的效应可能就被复杂现实反扑得面目全非。",
+      partner:"M-S-I-P"},
     "D-G-O-P":{name:"数据淘金者", master:"邓肯·瓦茨", book:"《反常识》",
       sign:"不必预设，让海量数据自己招供。",
       portrait:"你不带假设，却带着算力。从大规模数据里淘洗出没人预料的宏观模式，相信规律会自己浮现。",
-      up:"能发现人工假设想不到的结构，探索力惊人。", down:"相关不等于因果，容易把噪音当成规律。", partner:"M-S-I-A"},
+      up:"你不被任何预设框架绑住，却能在别人望而生畏的海量数据里，淘出连提出假设的人都没想到的宏观模式。这种「让规律自己浮现」的探索力，常常带来真正反常识的发现。",
+      down:"数据越大，噪音也越多，越容易把偶然的巧合误当成铁律。没有理论导航，你的淘金很可能淘出一堆看似显著、实则站不住的相关，把相关一厢情愿地读成因果。",
+      partner:"M-S-I-A"},
     "D-G-O-A":{name:"探索性分析师", master:"约翰·图基", book:"《探索性数据分析》",
       sign:"先别急着检验，先看看数据长什么样。",
       portrait:"你反对一上来就套模型。先画图、先摸清数据的脾气，让个体层面的异常和形状自己说话，再决定下一步。",
-      up:"数据敏感度高，不被预设框架绑架。", down:"探索容易停在描述，迟迟不肯下判断。", partner:"M-S-O-P"},
+      up:"你有一双读得懂数据脾气的眼睛：不急着套模型、不急着下结论，先画图、先看分布、先揪出那些奇怪的点。这种对数据形状的敏感，让你常常先于所有人发现「这里不对劲」。",
+      down:"探索太迷人，容易让你一直停在「看」的阶段，迟迟不肯拍板下判断。图画得再漂亮，如果始终不收敛到一个结论，研究就成了永远在预热、从不出锅。",
+      partner:"M-S-O-P"},
     "D-G-I-P":{name:"众包织网人", master:"公民科学传统", book:"参与式测量方法",
       sign:"让每个人，都成为你的一台采集器。",
       portrait:"你把研究交给群众——发动大量参与者一起采集，自下而上织出一张覆盖宏观的数据之网。",
-      up:"规模惊人、成本低、贴近现场。", down:"数据质量参差，卷入与标准化难以两全。", partner:"M-S-O-A"},
+      up:"你懂得借力：把一个人干不完的采集，拆给成百上千的参与者去完成，用极低的成本织出一张覆盖面惊人、又扎根现场的数据网。这种组织与动员的本事，本身就是稀缺能力。",
+      down:"人多手杂，质量难保。你放出去的网收回来时，数据往往参差不齐、标准不一；既要广泛卷入群众、又要保证测量规范，这两头你很难同时抓牢。",
+      partner:"M-S-O-A"},
     "D-G-I-A":{name:"混合方法炼金师", master:"约翰·克雷斯威尔", book:"《混合方法研究设计》",
       sign:"质性和量化，我全都要。",
       portrait:"你拒绝二选一。既下场深聊，又回来跑数，让故事和数字互相校准，炼出单一方法给不了的答案。",
-      up:"视野全面，能做三角验证，说服不同的人。", down:"两头都要，容易两头都不够深、精力透支。", partner:"D-S-O-P"},
+      up:"你拒绝「数字派 vs 故事派」的假对立，既能下场深聊、又能回来跑数，让质性的洞察和定量的证据互相校准、互相补台。这种三角验证的全面视野，能说服本来谁也说服不了谁的两拨人。",
+      down:"什么都要，往往什么都不够深。在两套方法之间来回切换，极耗精力，稍不留神就两头浅尝辄止——定量不如纯定量的扎实，定性不如纯定性的透彻。",
+      partner:"D-S-O-P"},
     "M-S-O-P":{name:"理念型建筑师", master:"马克斯·韦伯", book:"《新教伦理与资本主义精神》",
       sign:"先造一把「理想类型」的尺，再去量世界。",
       portrait:"你带着精心构造的理论类型进场，冷静地做跨案例比较，想理解宏观的历史与文化如何塑造了今天的社会。",
-      up:"理论功底深，比较视野大，善于抽象与定位。", down:"理想类型太强，可能盖过鲜活的经验反例。", partner:"M-G-O-A"},
+      up:"你能亲手造尺子。别人只会拿现成概念套材料，你却能构造出「理想类型」这样的分析工具，再拿它去丈量纷繁的历史与文化。深厚的理论功底加上宏大的比较视野，让你善于给一团经验现象精准定位。",
+      down:"尺子太强，容易只量出你想量的东西。精心构造的理论类型，可能像一副度数过高的眼镜，让那些不符合类型、却鲜活真实的经验反例，被你不自觉地过滤掉。",
+      partner:"M-G-O-A"},
     "M-S-O-A":{name:"访谈解剖师", master:"贝雷尔森（内容分析）", book:"《内容分析法》",
       sign:"同样的问题，问一百个人，再逐字解剖。",
       portrait:"你用统一的提纲深入每一次访谈，再冷静地编码、切片、比对，从个体话语里解剖出可辨认的模式。",
-      up:"系统、可比、严谨，兼顾质性深度与结构。", down:"结构化提纲，会漏掉提纲之外的声音。", partner:"D-G-I-P"},
+      up:"你在质性的深度和结构的严谨之间找到了平衡：用统一提纲深访每一个人，再冷静地编码、切片、比对，从一堆看似散乱的话语里，解剖出可辨认、可比较、可呈现的模式。既有故事的血肉，又有结构的骨架。",
+      down:"提纲统一的代价，是漏掉提纲之外的声音。当受访者想说的恰恰不在你的编码框里，你的手术刀就会与最要紧的东西擦肩而过，把本该被听见的，切成了沉默。",
+      partner:"D-G-I-P"},
     "M-S-I-P":{name:"场域勘探者", master:"皮埃尔·布迪厄", book:"《区分》",
       sign:"惯习、资本、场域——世界是被结构好的游戏。",
       portrait:"你带着场域与惯习的理论透镜下场，深度卷入，却始终追问：这些微观互动背后，是哪一套宏观权力结构在暗中运作。",
-      up:"能把日常细节接回宏观权力结构，穿透力强。", down:"理论透镜太强，可能只看到你想看到的结构。", partner:"D-S-I-A"},
+      up:"你能看穿日常表象背后的权力游戏。带着场域、资本、惯习的透镜深度卷入，你总能把一个不起眼的微观互动，一路追溯到暗中运作的宏观结构。这种由小见大、由表及里的穿透力，让你的分析格外锋利。",
+      down:"透镜太强，也可能只照见你预设的结构。当你满脑子都是权力与再生产，就容易把一切都读成结构的产物，反而看不见那些不服从结构、偏要突围的例外与能动。",
+      partner:"D-S-I-A"},
     "M-S-I-A":{name:"日常戏剧观察家", master:"欧文·高夫曼", book:"《日常生活中的自我呈现》",
       sign:"人生是舞台，我专看后台。",
       portrait:"你带着「拟剧」的框架卷入日常，痴迷于人们如何表演、维持面子、在前台与后台之间切换这些微观互动。",
-      up:"对互动细节极其敏锐，能看穿社交的机关。", down:"沉迷微观戏剧，容易忽略更大的结构背景。", partner:"D-G-O-P"},
+      up:"你对互动的细节有着近乎苛刻的敏锐：一个眼神、一次冷场、一句打圆场，你都能看出背后维持面子的机关。带着「拟剧」的框架，你能把最日常、最不起眼的社交，讲成一出层次分明的好戏。",
+      down:"戏看得太入迷，容易忘了戏台之外还有更大的世界。你沉醉于前台后台的微观切换，却常常忽略：这出戏是在怎样的经济、制度、结构的剧场里上演的。",
+      partner:"D-G-O-P"},
     "M-G-O-P":{name:"比较历史行者", master:"巴林顿·摩尔", book:"《专制与民主的社会起源》",
       sign:"不带假设走遍历史，再回答那个大问题。",
       portrait:"你在史料与个案之间穿行，让模式自己涌现，却始终盯着宏观的大问题——革命、国家与文明，为何走上了不同的路。",
-      up:"历史纵深大，善于从个案归纳出宏大结构。", down:"跨案例比较，容易牺牲每个案例的独特肌理。", partner:"D-S-I-A"},
+      up:"你有历史的纵深和归纳的耐心：在浩繁的史料与一个个案例之间反复穿行，不急于套理论，却总盯着那个最大的问题——为什么不同的社会走上了不同的路。这种从具体史实里长出宏大结构的功夫，最见学者的厚度。",
+      down:"跨案例比较，往往要牺牲每个案例的独特肌理。为了让不同历史「可比」，你不得不把它们裁剪成几个变量，那些让每段历史之所以是它自己的鲜活细节，容易在比较中被熨平。",
+      partner:"D-S-I-A"},
     "M-G-O-A":{name:"扎根拾荒者", master:"格拉泽 & 施特劳斯", book:"《扎根理论的发现》",
       sign:"理论不是想出来的，是从材料里捡出来的。",
       portrait:"你空手进场，保持分析的距离，靠不断编码、比较、写备忘，让理论从一个个具体材料里一点点长出来。",
-      up:"忠于经验，理论有扎实的材料根基。", down:"埋头编码，可能迟迟拼不出更大的图景。", partner:"M-S-O-P"},
+      up:"你对经验有一种近乎虔诚的忠实：不带预设进场，靠一遍遍编码、比较、写备忘，让理论从材料里自己长出来。正因如此，你的每一个概念都有扎实的材料根基，不是空中楼阁，而是从泥土里刨出来的。",
+      down:"埋头在材料里久了，容易只见树木、拼不出森林。当你把注意力全放在一个个具体编码上，那个更大的图景、更有野心的理论主张，可能迟迟浮不出来。",
+      partner:"M-S-O-P"},
     "M-G-I-P":{name:"江村行脚僧", master:"费孝通", book:"《江村经济》《乡土中国》",
       sign:"从一个村子，读懂一个中国。",
       portrait:"你长期蹲点、深度卷入、空手让问题自己生长，却总想着从这一方水土里，读出整个社会结构与文化的道理。",
-      up:"微观扎实、宏观有野心，接地气又有理论关怀。", down:"从个案推及全局，代表性总会被人追问。", partner:"D-S-O-P"},
+      up:"你把微观的扎实和宏观的野心合在了一身：能在一个村子里长期蹲点、深度卷入，又总想着从这方水土里读出整个社会与文化的道理。既接地气、又有理论关怀，这是中国社会学最珍贵的一路家法。",
+      down:"从一个村子推及整个中国，代表性永远会被追问。你在个案里挖得越深、越动人，别人越会问：这真的能代表更大范围吗？——如何从「江村」走向「中国」，是你绕不开的关口。",
+      partner:"D-S-O-P"},
     "M-G-I-A":{name:"深描潜水员", master:"克利福德·格尔茨", book:"《文化的解释》",
       sign:"眨眼和使眼色，差的就是那一层意义。",
       portrait:"你一头扎进意义的深水，长期卷入、让理解自己涌现，痴迷于把一个具体情境的层层含义「深描」出来。",
-      up:"对意义的褶皱极其敏感，文本细腻而有穿透力。", down:"容易溺在个案里出不来，难以概括与推广。", partner:"D-S-O-P"}
+      up:"你对意义的褶皱有着超乎常人的敏感：同样一个眨眼，你能读出它是眼睛进沙、是使眼色、还是在模仿别人使眼色。一头扎进情境的深水，你能把一个具体场景的层层含义「深描」得细腻、迷人、令人信服。",
+      down:"潜得太深，容易上不来。你沉醉于单个个案的意义世界，却常常难以从这口深井里探出头，去回答「那么，这能说明更普遍的什么」——概括与推广，是你最容易搁浅的地方。",
+      partner:"D-S-O-P"}
+  };
+
+  // 搭档「怎么配」——按主角类型定制
+  var COMBO = {
+    "D-S-O-P":"你擅长在高空画结构地图，却常常落不到地面上的人。让「深描潜水员」替你下潜：你framework出宏观骨架，他补进意义的血肉——你的回归系数说明「是什么」，他的深描回答「为什么会这样」。一个真实分工是：你先用数据锁定异常的那个村，他再进村蹲点，把统计上的离群点还原成一个能被理解的故事。",
+    "D-S-O-A":"你的问卷能覆盖千人却问不出意外，「扎根拾荒者」正好相反。理想配合：先让他空手进场做几周开放式访谈，把你没想到的维度捞上来，你再把这些活生生的维度做成选项，设计出一份真正问得中要害的问卷。他负责「发现该问什么」，你负责「把它测准」。",
+    "D-S-I-P":"你身兼行动者与测量者，容易在双重角色里拉扯。「日常戏剧观察家」能帮你看清你自己：当你埋头推干预、盯指标时，他在一旁观察你与被干预者之间的微观互动——谁在配合表演、谁在阳奉阴违。他替你补上「量表照不见的现场政治」，让你的行动研究不至于自我感觉良好。",
+    "D-S-I-A":"你的随机对照干净却脆弱，一换情境就失效。让「场域勘探者」替你把关外部效度：你负责证明「这个干预在这里有效」，他负责追问「换个权力结构、换个场域，它还成立吗」。分工很清楚——你做实验，他做情境诊断，两人合起来才敢说「这真能推广」。",
+    "D-G-O-P":"你从海量数据里淘出的模式，常常真假难辨。「日常戏剧观察家」是你的验金石：你发现一个反常识的宏观相关，他就带着微观互动的显微镜下去看，这个模式在真实的人际现场里到底是不是那么回事。你负责「发现规律」，他负责「验明真身」，一起把噪音从信号里筛出去。",
+    "D-G-O-A":"你总停在「看数据」不肯下判断，「理念型建筑师」能推你一把。他带着理论框架来，把你摸出的那些数据形状，装进一个能解释、能定位的类型学里——你负责「这里不对劲」，他负责「不对劲说明了什么」。你出经验的敏感，他出理论的收束，研究才能出锅。",
+    "D-G-I-P":"你织的众包大网质量参差，「访谈解剖师」能帮你把关。你负责海量地铺开、自下而上地采，他负责用统一提纲深访关键节点、逐字解剖，为你那张粗网补上几处高质量的锚点。你要广度，他要深度，合起来才是又大又实的数据。",
+    "D-G-I-A":"你两头都要、容易两头都浅，「结构测绘师」正好帮你收口。当你在质性和定量之间反复横跳、迟迟收不拢时，他用最硬的结构分析替你锚定主线：你负责炼出丰富的可能性，他负责判断哪一条最经得起检验。你发散，他收敛，混合方法才不会炼成一锅夹生饭。",
+    "M-S-O-P":"你造的理想类型太强，容易滤掉反例，「扎根拾荒者」是你的解药。你从理论出发、自上而下地定位，他从材料出发、自下而上地生长——当你的类型和他的编码打架时，恰恰是理论该被修正的地方。你负责给框架，他负责用经验顶回来，两人互为刹车。",
+    "M-S-O-A":"你的统一提纲会漏掉框外的声音，「众包织网人」能替你把面铺开。你负责对关键个案做深度解剖，他负责大规模、多渠道地把你可能遗漏的声音采集回来——你深，他广；你精，他全。合起来，既不漏掉沉默者，也不失去解剖的锋利。",
+    "M-S-I-P":"你的理论透镜太强，容易只看见结构、看不见突围者。「田野实验家」用最实证的方式帮你祛魅：你论证「结构在暗中决定一切」，他就设计一个干预去试——如果人真的能被一个小小的改变撬动，那结构就没你说的那么铁板一块。你出洞见，他出反证，一起逼近更准的判断。",
+    "M-S-I-A":"你痴迷微观戏剧，容易忘了戏台外的大剧场，「数据淘金者」能替你拉远镜头。你把一场互动看得入木三分，他用海量数据告诉你：这样的戏，在多大范围内、以怎样的规律反复上演。你负责一出戏的深度，他负责千万出戏的广度，微观洞察才接得上宏观图景。",
+    "M-G-O-P":"你比较历史时会熨平个案的独特肌理，「田野实验家」能给你补上因果的锋刃。你擅长在长时段里归纳「不同的路」，却难说清到底是哪一步造成了分岔；他用干净的因果识别，帮你把宏大叙事里的关键机制钉实。你出历史纵深，他出因果证据，宏观命题才立得住。",
+    "M-G-O-A":"你埋头编码、拼不出大图景，「理念型建筑师」正好替你抬头看天。你从材料里长出一个个扎实的概念，他帮你把这些概念组织进一个有野心的类型学与理论架构里——你负责「忠于材料」，他负责「升到理论」。你出根基，他出穹顶，房子才盖得起来。",
+    "M-G-I-P":"你从一个村子读中国，代表性总被追问，「结构测绘师」能替你把这一跳夯实。你在江村里挖得又深又动人，他用大样本、可复现的结构分析告诉你：你在这个村看到的道理，在多大范围内成立、在哪里开始失效。你负责「深」，他负责「广」，「从江村到中国」这一步才不虚。",
+    "M-G-I-A":"你潜进意义深水常常上不来，「结构测绘师」是你的浮标和缆绳。你把一个个案的意义深描得淋漓尽致，他负责追问「这能说明更普遍的什么」，并用可推广的结构框架替你把个案接回大局。你负责钻得深，他负责拉得回，深描才不会变成出不来的孤井。"
   };
 
   var SCALE = [
-    {v:2,  cls:"a2", label:"非常同意"},
-    {v:1,  cls:"a1", label:"同意"},
-    {v:0,  cls:"n0", label:"说不好"},
-    {v:-1, cls:"d1", label:"不同意"},
-    {v:-2, cls:"d2", label:"非常不同意"}
+    {v:2, cls:"a2", label:"非常同意"}, {v:1, cls:"a1", label:"同意"},
+    {v:0, cls:"n0", label:"说不好"}, {v:-1, cls:"d1", label:"不同意"}, {v:-2, cls:"d2", label:"非常不同意"}
   ];
 
   var answers = new Array(Q.length).fill(null);
   var cur = 0;
+  var recorded = false;
   var el = function(id){return document.getElementById(id);};
+
+  function emblem(key, cls){
+    return '<div class="'+(cls||'emblem')+'"><svg viewBox="0 0 100 100"><g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+(ICON[key]||'')+'</g></svg></div>';
+  }
 
   el("themeBtn").addEventListener("click", function(){
     var root = document.documentElement;
@@ -398,13 +456,10 @@
     body.innerHTML =
       '<div class="q-num"><span class="q-axis">维度 '+(q.ax+1)+' · '+AX[q.ax].cn+'</span>问题 <b>'+String(cur+1).padStart(2,"0")+'</b> / '+Q.length+'</div>'+
       '<p class="q-stem">'+q.stem+'</p>'+
-      '<div class="scale">'+
-        '<span class="end agree">非常<br>同意</span>'+scaleBtns+'<span class="end dis">非常<br>不同意</span>'+
-      '</div>'+
+      '<div class="scale"><span class="end agree">非常<br>同意</span>'+scaleBtns+'<span class="end dis">非常<br>不同意</span></div>'+
       '<div class="scale-help">← 越靠左越同意 · 越靠右越不同意 →</div>'+
       (cur>0 ? '<div class="qback"><span class="link" id="backBtn">← 上一题</span></div>' : '');
     body.classList.remove("fade"); void body.offsetWidth; body.classList.add("fade");
-
     body.querySelectorAll(".lk").forEach(function(o){
       o.addEventListener("click", function(){
         answers[cur] = parseInt(o.getAttribute("data-v"), 10);
@@ -417,18 +472,26 @@
   function finish(){
     var code = [];
     for(var a=0;a<4;a++){
-      var sum = 0; // >0 偏 R ，<0 偏 L
+      var sum = 0;
       for(var i=0;i<Q.length;i++){
-        if(Q[i].ax===a && answers[i]!==null){
-          sum += (Q[i].dir==="R" ? answers[i] : -answers[i]);
-        }
+        if(Q[i].ax===a && answers[i]!==null){ sum += (Q[i].dir==="R" ? answers[i] : -answers[i]); }
       }
-      var letter = sum>0 ? AX[a].R.k : (sum<0 ? AX[a].L.k : AX[a].R.k); // 平局归 R
-      var rightPct = Math.round((sum+12)/24*100); // -12..12 -> 0..100
-      code.push({letter:letter, rightPct:rightPct, leftWin:sum<0});
+      var letter = sum>0 ? AX[a].R.k : (sum<0 ? AX[a].L.k : AX[a].R.k);
+      code.push({letter:letter, rightPct:Math.round((sum+12)/24*100), leftWin:sum<0});
     }
     var key = code.map(function(c){return c.letter;}).join("-");
+    recordResult(key, code);
     showResult(key, code);
+  }
+
+  function recordResult(key, code){
+    if(recorded) return;
+    recorded = true;
+    cbInit().then(function(app){
+      return app.callFunction({ name:"personaapi", data:{
+        action:"record", type:key, dims: code.map(function(c){return c.rightPct;})
+      }});
+    }).catch(function(){ /* 统计失败不影响做题 */ });
   }
 
   function showResult(key, code){
@@ -437,44 +500,42 @@
     for(var a=0;a<4;a++){
       var ax = AX[a], c = code[a];
       dimHTML +=
-        '<div class="dim">'+
-          '<div class="ends"><span class="'+(c.leftWin?'win':'')+'">'+ax.L.label+'</span>'+
-          '<span class="'+(!c.leftWin?'win':'')+'">'+ax.R.label+'</span></div>'+
-          '<div class="track"><div class="knob" style="left:'+c.rightPct+'%"></div></div>'+
-          '<div class="axname">'+ax.cn+'</div>'+
-        '</div>';
+        '<div class="dim"><div class="ends"><span class="'+(c.leftWin?'win':'')+'">'+ax.L.label+'</span>'+
+        '<span class="'+(!c.leftWin?'win':'')+'">'+ax.R.label+'</span></div>'+
+        '<div class="track"><div class="knob" style="left:'+c.rightPct+'%"></div></div>'+
+        '<div class="axname">'+ax.cn+'</div></div>';
     }
     el("rbody").innerHTML =
       '<div class="card">'+
-        '<div class="r-kicker">你的田野人格 · '+key.replace(/-/g," · ")+'</div>'+
-        '<h2 class="r-title">'+t.name+'</h2>'+
+        '<div class="r-head">'+emblem(key)+
+          '<div class="r-headtext"><div class="r-kicker">你的田野人格 · '+key.replace(/-/g," · ")+'</div>'+
+          '<h2 class="r-title">'+t.name+'</h2></div>'+
+        '</div>'+
         '<p class="r-sign">「'+t.sign+'」</p>'+
         '<p class="r-portrait">'+t.portrait+'</p>'+
         '<div class="master"><span class="lbl">祖师爷</span><span class="val">'+t.master+' <span class="book">'+t.book+'</span></span></div>'+
       '</div>'+
-      '<div class="dims"><h3>你在四条轴上的落点</h3>'+dimHTML+'</div>'+
+      '<div class="dims"><h3 class="sec-h">你在四条轴上的落点</h3>'+dimHTML+'</div>'+
       '<div class="two">'+
-        '<div class="box up"><div class="h">你的长板</div><p>'+t.up+'</p></div>'+
-        '<div class="box down"><div class="h">你的盲区</div><p>'+t.down+'</p></div>'+
+        '<div class="box up"><div class="h"><span class="dot"></span>你的长板</div><p>'+t.up+'</p></div>'+
+        '<div class="box down"><div class="h"><span class="dot"></span>你的盲区</div><p>'+t.down+'</p></div>'+
       '</div>'+
-      '<div class="partner"><div class="h">最佳田野搭档</div>'+
-        '<div class="pname">'+p.name+'</div>'+
-        '<div class="pwhy">他在你最弱的地方最强——把你俩放进一个课题，才凑得出完整的方法论。</div>'+
+      '<div class="partner"><div class="h">最佳田野搭档 · 你俩怎么配</div>'+
+        '<div class="pcombo">'+emblem(t.partner,"pemblem")+
+          '<div><div class="pname">'+p.name+'</div><div class="pcode">'+t.partner.replace(/-/g," · ")+'</div></div>'+
+        '</div>'+
+        '<p class="pwhy">'+COMBO[key]+'</p>'+
       '</div>'+
-      '<div class="actions">'+
-        '<button class="btn" id="againBtn" type="button">重新测一次</button>'+
-        '<span class="link" id="teacherLink2">给讲师的现场玩法 ↗</span>'+
-      '</div>';
+      '<div class="actions"><button class="btn" id="againBtn" type="button">重新测一次</button>'+
+        '<span class="link" id="teacherLink2">给讲师的现场玩法 ↗</span></div>';
 
     el("quiz").classList.add("hidden");
     el("result").classList.remove("hidden");
     el("rbody").classList.add("fade");
     window.scrollTo({top:0, behavior:"smooth"});
-
     el("againBtn").addEventListener("click", function(){
       answers = new Array(Q.length).fill(null); cur=0;
-      el("result").classList.add("hidden");
-      el("intro").classList.remove("hidden");
+      el("result").classList.add("hidden"); el("intro").classList.remove("hidden");
       window.scrollTo({top:0});
     });
     el("teacherLink2").addEventListener("click", openOverlay);
